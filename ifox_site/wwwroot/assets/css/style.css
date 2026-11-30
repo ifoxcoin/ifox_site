@@ -2424,6 +2424,26 @@ Active list item style
     transition: .3s;
 }
 
+#chatbot-box .chat-btn.welcome-whatsapp-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: 100%;
+    box-sizing: border-box;
+    border-color: #25d366 !important;
+    color: #ffffff !important;
+    background: #25d366 !important;
+    font-weight: 600;
+    text-align: center;
+}
+
+#chatbot-box .chat-btn.welcome-whatsapp-btn:hover {
+    border-color: #1da851 !important;
+    color: #ffffff !important;
+    background: #1da851 !important;
+}
+
     .chat-btn:hover {
         background: #61dfff;
         color: #031525;
