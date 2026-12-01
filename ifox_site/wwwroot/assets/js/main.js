@@ -753,6 +753,10 @@
             if (step === "welcome") {
                 bot("Hi 👋 Welcome to iFox!\n\nI can help you with services, hiring, or Dynamics 365 CRM.");
                 bot("First, may I have your work email to continue?");
+                buttons.innerHTML = `
+                    <a class="chat-btn whatsapp-contact-btn welcome-whatsapp-btn" href="https://wa.me/919488718218?text=Hi%20iFOX%2C%20I%20would%20like%20to%20know%20more%20about%20your%20services." target="_blank" rel="noopener noreferrer">
+                        <i class="ri-whatsapp-fill" aria-hidden="true"></i> Chat with us on WhatsApp
+                    </a>`;
                 step = "askEmail";
             }
         }
