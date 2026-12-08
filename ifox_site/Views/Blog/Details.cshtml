@@ -1,5 +1,9 @@
 ﻿@model ifox_site.Models.BlogViewModel
 
+@section Head {
+    <link rel="canonical" href="https://www.ifox.co.in/blog/@Model.Slug" />
+}
+
 <section class="container mt-5 pt-5">
 
     <!-- Blog Header -->
