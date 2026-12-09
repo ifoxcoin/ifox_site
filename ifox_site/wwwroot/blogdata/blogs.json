@@ -5,7 +5,7 @@
     "slug": "Dynamics-365-automatic-customer-reactivation",
     "date": "2026-06-02",
     "author": "iFox Consultancy",
-    "image": "/assets/img/blog/CustomerReactivationDynamics365.png",
+    "image": "/assets/img/iFOX_blog_WebP_optimized (1)/CustomerReactivationDynamics365.webp",
     "shortDescription": "Automatically reactivate closed Accounts and Contacts when returning customers place new Orders in Dynamics 365 using Power Automate.",
     "htmlFile": "/blogdata/Dynamics-365-automatic-customer-reactivation.html"
   },
@@ -15,7 +15,7 @@
     "slug": "overcoming-dynamics-365-process-limitations",
     "date": "2026-04-11",
     "author": "iFox Consultancy",
-    "image": "/assets/img/blog/Overcoming Process Flow Limitations.png",
+    "image": "/assets/img/iFOX_blog_WebP_optimized (1)/Overcoming Process Flow Limitations.webp",
     "shortDescription": "Break beyond out-of-the-box workflow limitations by integrating custom code activities for smarter and more flexible automation.",
     "htmlFile": "/blogdata/AvoidDuplicateMembershipCreationInDynamics365.html"
   },
@@ -25,7 +25,7 @@
     "slug": "dynamics-365-download-upload-flow",
     "date": "2026-04-03",
     "author": "iFox Consultancy",
-    "image": "/assets/img/blog/AutomateFileTransferfromOneEntity-to-AnotherEntityInDynamics365.png",
+    "image": "/assets/img/iFOX_blog_WebP_optimized (1)/AutomateFileTransferfromOneEntity-to-AnotherEntityInDynamics365.webp",
     "shortDescription": "Step-by-step guide to implement a download flow in Dynamics 365 using Power Automate.",
     "htmlFile": "/blogdata/AutomateFileTransferfromOneEntity-to-AnotherEntityInDynamics365.html"
   },
@@ -35,7 +35,7 @@
     "slug": "dynamics-365-duplicate-detection",
     "date": "2026-03-26",
     "author": "iFox Consultancy",
-    "image": "/assets/img/blog/PreventDuplicateRecords.png",
+    "image": "/assets/img/iFOX_blog_WebP_optimized (1)/PreventDuplicateRecords.webp",
     "shortDescription": "Learn how to prevent duplicate records in Dynamics 365 using duplicate detection rules.",
     "htmlFile": "/blogdata/PreventDuplicateRecordsInDynamics365.html"
   },
@@ -45,7 +45,7 @@
     "slug": "dynamics-365-ai-contact-insights",
     "date": "2026-03-20",
     "author": "iFox Consultancy",
-    "image": "/assets/img/blog/AiContactInsights.png",
+    "image": "/assets/img/iFOX_blog_WebP_optimized (1)/AiContactInsights.webp",
     "shortDescription": "Complete guide to implementing AI-powered contact insights in Dynamics 365 using Copilot and automation.",
     "htmlFile": "~/blogdata/AI Contact Insights.html"
   },
@@ -55,7 +55,7 @@
     "slug": "dynamics-365-early-bound-plugin",
     "date": "2026-03-10",
     "author": "iFox Consultancy",
-    "image": "/assets/img/blog/EarlyBoundPlugin.png",
+    "image": "/assets/img/iFOX_blog_WebP_optimized (1)/EarlyBoundPlugin.webp",
     "shortDescription": " Understand how Early Bound classes work in Dynamics 365 plugins and learn how to generate and use them with XrmToolBox for strongly typed and maintainable code.",
     "htmlFile": "~/blogdata/EarlyBound.html"
   },
@@ -65,7 +65,7 @@
     "slug": "dynamics-365-attendance-status-plugin",
     "date": "2026-03-10",
     "author": "iFox Consultancy",
-    "image": "/assets/img/blog/Attendence-plugin.png",
+    "image": "/assets/img/iFOX_blog_WebP_optimized (1)/Attendence-plugin.webp",
     "shortDescription": "Automatically update student attendance status as Present or Absent using a Dynamics 365 plugin based on whether the Out Time field is filled or not.",
     "htmlFile": "~/blogdata/Attendence-Plugin.html"
   },
@@ -75,7 +75,7 @@
     "slug": "dynamics-365-resolve-case-button",
     "date": "2026-03-06",
     "author": "iFox Consultancy",
-    "image": "/assets/img/blog/resolvecase-blog-hero.png",
+    "image": "/assets/img/iFOX_blog_WebP_optimized (1)/resolvecase-blog-hero.webp",
     "shortDescription": "Learn how to simplify case resolution in Dynamics 365 by creating a custom Resolve Case button using Ribbon Workbench and JavaScript. This customization removes the default popup and allows support agents to resolve cases faster.",
     "htmlFile": "~/blogdata/dynamics-resolve-case-blog.html"
   },
