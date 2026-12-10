@@ -26,7 +26,7 @@ namespace ifox_site.Controllers
         [HttpGet("CRM-Developer")]
         public IActionResult CRMDeveloper()
         {
-            return View("~/Views/HireDevelopers/CRMDeveloper.cshtml");
+            return View("~/Views/HireDevelopers/D365Developers/CRMDevelopers.cshtml");
         }
 
         [HttpGet("PHP-Developer")]

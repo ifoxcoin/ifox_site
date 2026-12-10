@@ -1,6 +1,9 @@
-﻿using ifox_site.Services;
+﻿using System;
+using System.Linq;
+using ifox_site.Services;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -49,6 +52,45 @@ namespace ifox_site
             }
 
             app.UseHttpsRedirection();
+
+            app.Use(async (context, next) =>
+            {
+                var path = context.Request.Path.Value;
+
+                if (string.Equals(path, "/blog", StringComparison.OrdinalIgnoreCase)
+                    && context.Request.Query.TryGetValue("page", out var page)
+                    && page.Count == 1
+                    && page[0] == "1")
+                {
+                    var remainingQuery = QueryString.Create(
+                        context.Request.Query.Where(parameter =>
+                            !string.Equals(parameter.Key, "page", StringComparison.OrdinalIgnoreCase)));
+
+                    context.Response.Redirect(
+                        "/blog" + remainingQuery,
+                        permanent: true);
+                    return;
+                }
+
+                var redirectPath = path switch
+                {
+                    var value when string.Equals(value, "/index.html", StringComparison.OrdinalIgnoreCase) => "/",
+                    var value when string.Equals(value, "/DynamicsCRM/Implementation", StringComparison.OrdinalIgnoreCase) => "/dynamics-365-crm-services/Implementation",
+                    var value when string.Equals(value, "/DynamicsCRM/Customization", StringComparison.OrdinalIgnoreCase) => "/dynamics-365-crm-services/Customization",
+                    _ => null
+                };
+
+                if (redirectPath != null)
+                {
+                    context.Response.Redirect(
+                        redirectPath + context.Request.QueryString,
+                        permanent: true);
+                    return;
+                }
+
+                await next();
+            });
+
             app.UseStaticFiles();
 
             app.UseRouting();
@@ -60,6 +102,11 @@ namespace ifox_site
 
             app.UseEndpoints(endpoints =>
             {
+                endpoints.MapControllerRoute(
+                    name: "project-management-solutions",
+                    pattern: "project-management-solutions",
+                    defaults: new { controller = "Home", action = "ProjectManagementSolutions" });
+
                 endpoints.MapControllerRoute(
                     name: "default",
                     pattern: "{controller=Home}/{action=Index}/{id?}");

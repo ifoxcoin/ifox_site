@@ -1,5 +1,17 @@
 ﻿@model List<ifox_site.Models.BlogViewModel>
 
+@{
+    int currentPage = ViewBag.CurrentPage;
+    int totalPages = ViewBag.TotalPages;
+    var canonicalUrl = currentPage == 1
+        ? "https://www.ifox.co.in/blog"
+        : $"https://www.ifox.co.in/blog?page={currentPage}";
+}
+
+@section Head {
+    <link rel="canonical" href="@canonicalUrl" />
+}
+
 <!-- ===== HERO BANNER ===== -->
 <section class="blog-hero-banner">
     <div class="blog-overlay"></div>
@@ -47,14 +59,16 @@
 
         <!-- Pagination -->
         <div class="pagination-box">
-            @{
-                int currentPage = ViewBag.CurrentPage;
-                int totalPages = ViewBag.TotalPages;
-            }
-
             @for (int i = 1; i <= totalPages; i++)
             {
-                <a href="/blog?page=@i" class="page @(i == currentPage ? "active-page" : "")">@i</a>
+                if (i == 1)
+                {
+                    <a href="/blog" class="page @(i == currentPage ? "active-page" : "")">@i</a>
+                }
+                else
+                {
+                    <a href="/blog?page=@i" class="page @(i == currentPage ? "active-page" : "")">@i</a>
+                }
             }
         </div>
 

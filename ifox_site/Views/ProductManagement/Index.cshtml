@@ -20,6 +20,9 @@
     <meta name="twitter:site" content="@@IFOXSolutions">
 
 }
+
+<div class="ifox-product-management-page">
+
 <!-- Banner -->
 <section id="hero" class="d-flex align-items-center" style="background-image:url('assets/img/hiredevelopers/her2.webp');background-repeat: no-repeat; background-size: cover; background-position: center;" width="100%" height="100%">
     <div class="container" data-aos="fade-up">
@@ -355,48 +358,307 @@
 
 
 <style>
-    /* Flip card styles */
-    .card-container {
-        perspective: 1000px;
-        border-radius: 10px;
-        box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); /* Box shadow */
-        transition: box-shadow 0.3s ease-in-out;
+    .ifox-product-management-page {
+        --ifox-page-bg: #020b17;
+        --ifox-section-bg: #061727;
+        --ifox-card-bg: rgba(8, 29, 49, 0.94);
+        --ifox-card-border: rgba(112, 215, 255, 0.2);
+        --ifox-orange: #ff6b27;
+        --ifox-blue: #70d7ff;
+        --ifox-heading: #ffffff;
+        --ifox-text: #b6c8d8;
+        background:
+            radial-gradient(circle at 85% 8%, rgba(255, 107, 39, 0.12), transparent 30rem),
+            linear-gradient(180deg, #020b17 0%, #061727 48%, #020b17 100%);
+        color: var(--ifox-text);
+        font-family: "Space Grotesk", sans-serif;
+        overflow: hidden;
     }
 
-        .card-container:hover {
-            box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.2); /* Darker shadow on hover */
-        }
+    .ifox-product-management-page #hero {
+        min-height: 560px;
+        position: relative;
+        background-color: #020b17;
+        background-blend-mode: multiply;
+        border-bottom: 1px solid rgba(112, 215, 255, 0.14);
+    }
 
-    .flip-card {
+    .ifox-product-management-page #hero::before {
+        background: linear-gradient(90deg, rgba(2, 11, 23, 0.96), rgba(2, 11, 23, 0.68), rgba(2, 11, 23, 0.18));
+        content: "";
+        inset: 0;
+        position: absolute;
+    }
+
+    .ifox-product-management-page #hero > .container {
+        position: relative;
+        z-index: 1;
+    }
+
+    .ifox-product-management-page #hero h1 {
+        color: var(--ifox-heading);
+        font-size: clamp(2.5rem, 6vw, 5rem);
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        line-height: 1.05;
+        margin-bottom: 1rem;
+    }
+
+    .ifox-product-management-page #hero h1::after {
+        background: var(--ifox-orange);
+        content: "";
+        display: block;
+        height: 4px;
+        margin-top: 1.25rem;
+        width: 5rem;
+    }
+
+    .ifox-product-management-page #hero .hero-img img {
+        filter: drop-shadow(0 1.5rem 2rem rgba(0, 0, 0, 0.42));
+        max-width: 24rem;
+    }
+
+    .ifox-product-management-page .section {
+        background: transparent;
+        padding: 5rem 0;
+    }
+
+    .ifox-product-management-page .section-title {
+        margin: 0 auto 2.5rem;
+        max-width: 60rem;
+        padding: 0 1rem;
+        text-align: center;
+    }
+
+    .ifox-product-management-page .section-title h2 {
+        color: var(--ifox-heading);
+        font-size: clamp(1.7rem, 3vw, 2.7rem);
+        font-weight: 800;
+        line-height: 1.15;
+        margin: 0;
+    }
+
+    .ifox-product-management-page .section-title h2::after {
+        background: var(--ifox-orange);
+        content: "";
+        display: block;
+        height: 3px;
+        margin: 1rem auto 0;
+        width: 3.5rem;
+    }
+
+    .ifox-product-management-page .skills .row {
+        align-items: center;
+        background: linear-gradient(135deg, rgba(6, 23, 39, 0.96), rgba(3, 18, 32, 0.82));
+        border: 1px solid var(--ifox-card-border);
+        border-radius: 1.25rem;
+        box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.2);
+        margin-left: 0;
+        margin-right: 0;
+        padding: clamp(1.5rem, 4vw, 3rem);
+    }
+
+    .ifox-product-management-page .skills h3 {
+        color: var(--ifox-heading);
+        font-size: clamp(1.35rem, 2.2vw, 2rem);
+        line-height: 1.25;
+    }
+
+    .ifox-product-management-page .skills p,
+    .ifox-product-management-page .accordion-body {
+        color: var(--ifox-text);
+        line-height: 1.8;
+    }
+
+    .ifox-product-management-page .skills img {
+        max-height: 17rem;
+        object-fit: contain;
+        padding: 1rem;
+    }
+
+    .ifox-product-management-page .skills li {
+        margin-bottom: 0.75rem;
+    }
+
+    .ifox-product-management-page .skills li i {
+        color: var(--ifox-orange);
+        margin-right: 0.5rem;
+    }
+
+    .ifox-product-management-page .call-to-action {
+        background:
+            linear-gradient(90deg, rgba(2, 11, 23, 0.96), rgba(2, 11, 23, 0.78)),
+            #061727;
+        border-bottom: 1px solid rgba(112, 215, 255, 0.14);
+        border-top: 1px solid rgba(112, 215, 255, 0.14);
+        overflow: hidden;
+        padding: 4rem 0;
+        position: relative;
+    }
+
+    .ifox-product-management-page .call-to-action > img {
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.18;
+        position: absolute;
+        inset: 0;
         width: 100%;
+    }
+
+    .ifox-product-management-page .call-to-action .container {
+        position: relative;
+        z-index: 1;
+    }
+
+    .ifox-product-management-page .call-to-action h3 {
+        color: var(--ifox-heading);
+        font-weight: 800;
+    }
+
+    .ifox-product-management-page .call-to-action p {
+        color: var(--ifox-text);
+    }
+
+    .ifox-product-management-page .cta-btn,
+    .ifox-product-management-page .btn {
+        background: var(--ifox-orange) !important;
+        border: 1px solid var(--ifox-orange) !important;
+        border-radius: 999px;
+        color: #020b17 !important;
+        display: inline-block;
+        font-weight: 700;
+        padding: 0.75rem 1.35rem;
+        text-decoration: none;
+    }
+
+    .ifox-product-management-page .cta-btn:hover,
+    .ifox-product-management-page .btn:hover {
+        background: #ff874f !important;
+        border-color: #ff874f !important;
+        color: #020b17 !important;
+    }
+
+    .ifox-product-management-page .card-container {
+        border: 1px solid var(--ifox-card-border);
+        border-radius: 1rem;
+        box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.22);
+        perspective: 1000px;
+    }
+
+    .ifox-product-management-page .flip-card {
+        border: 0;
+        border-radius: 1rem;
         height: 300px;
         position: relative;
         transform-style: preserve-3d;
         transition: transform 1s;
-        border-radius: 10px;
+        width: 100%;
     }
 
+    .ifox-product-management-page .flip-card:hover {
+        transform: rotateY(180deg);
+    }
 
-        .flip-card:hover {
-            transform: rotateY(180deg);
+    .ifox-product-management-page .flip-card .card-body {
+        backface-visibility: hidden;
+        border-radius: 1rem;
+        height: 100%;
+        position: absolute;
+        width: 100%;
+    }
+
+    .ifox-product-management-page .flip-card .card-front {
+        background: linear-gradient(145deg, #0b3150, #061727) !important;
+        border: 1px solid rgba(112, 215, 255, 0.22);
+    }
+
+    .ifox-product-management-page .flip-card .card-back {
+        background: #0b2135 !important;
+        color: var(--ifox-text) !important;
+        transform: rotateY(180deg);
+    }
+
+    .ifox-product-management-page .flip-card p {
+        color: inherit;
+        line-height: 1.55;
+    }
+
+    .ifox-product-management-page .flip-card .card-front p {
+        color: var(--ifox-heading);
+        font-weight: 600;
+    }
+
+    .ifox-product-management-page .flip-card img {
+        max-height: 5rem !important;
+        max-width: 6rem;
+    }
+
+    .ifox-product-management-page .faq-2 {
+        background: transparent;
+    }
+
+    .ifox-product-management-page .accordion {
+        border: 1px solid var(--ifox-card-border);
+        border-radius: 1rem;
+        overflow: hidden;
+    }
+
+    .ifox-product-management-page .accordion-item {
+        background: rgba(6, 23, 39, 0.92);
+        border-color: rgba(112, 215, 255, 0.14);
+    }
+
+    .ifox-product-management-page .accordion-button {
+        background: transparent;
+        color: var(--ifox-heading);
+        font-family: inherit;
+        font-weight: 600;
+        padding: 1.25rem 1.5rem;
+    }
+
+    .ifox-product-management-page .accordion-button:not(.collapsed) {
+        background: rgba(255, 107, 39, 0.08);
+        box-shadow: none;
+        color: var(--ifox-orange);
+    }
+
+    .ifox-product-management-page .accordion-button::after {
+        filter: invert(1);
+    }
+
+    @("@media (max-width: 767.98px) {")
+        .ifox-product-management-page #hero {
+            min-height: 480px;
         }
 
-        .flip-card .card-body {
-            backface-visibility: hidden;
+        .ifox-product-management-page #hero .row {
+            text-align: center;
         }
 
-        .flip-card .card-front, .flip-card .card-back {
-            position: absolute;
-            a width: 100%;
-            height: 100%;
+        .ifox-product-management-page #hero h1::after {
+            margin-left: auto;
+            margin-right: auto;
         }
 
-        .flip-card .card-back {
-            transform: rotateY(180deg);
+        .ifox-product-management-page .section {
+            padding: 3.5rem 0;
         }
 
-    .card-front, .card-back {
-        border-radius: 10px;
+        .ifox-product-management-page .skills .row {
+            padding: 1.25rem;
+        }
+
+        .ifox-product-management-page .skills img {
+            max-height: 12rem;
+        }
+
+        .ifox-product-management-page .card-container {
+            margin-bottom: 1rem;
+        }
+
+        .ifox-product-management-page .flip-card {
+            height: 330px;
+        }
     }
 </style>
 
@@ -832,3 +1094,5 @@
     setInterval(autoRotate, 3000);
 </script>
 <!--end faq-->
+
+</div>

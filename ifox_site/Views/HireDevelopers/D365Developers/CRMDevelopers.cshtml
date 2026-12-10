@@ -1,7 +1,198 @@
 ﻿@{
     ViewData["Title"] = "Hire Dynamics CRM Developer";
 }
-<section style="background-image:url('/assets/img/hiredevelopers/her2.webp'); background-repeat: no-repeat; background-size: cover; background-position: center; " width="100%" height="300px">
+<style>
+    .ifox-crm-developer-page {
+        color: #d9efff;
+        background: #020b17;
+    }
+
+    .ifox-crm-developer-page .ifox-crm-hero {
+        min-height: 420px;
+        display: flex;
+        align-items: center;
+        padding: clamp(72px, 10vw, 132px) 0;
+        background-image: linear-gradient(110deg, rgba(2, 11, 23, .96), rgba(3, 24, 42, .72)), url('/assets/img/hiredevelopers/her2.webp') !important;
+        background-position: center;
+        background-size: cover;
+    }
+
+    .ifox-crm-developer-page .ifox-crm-content-section {
+        padding: clamp(56px, 8vw, 104px) 0;
+        background: #020b17;
+    }
+
+    .ifox-crm-developer-page .ifox-crm-content-section > .container > .row {
+        padding: clamp(24px, 4vw, 48px);
+        border: 1px solid rgba(99, 221, 255, .18);
+        border-radius: 18px;
+        background: #061727;
+        box-shadow: 0 18px 48px rgba(0, 0, 0, .24);
+    }
+
+    .ifox-crm-developer-page h1 {
+        color: #ff6b27;
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: clamp(2.2rem, 5vw, 4.5rem);
+        line-height: 1.05;
+        letter-spacing: -.02em;
+    }
+
+    .ifox-crm-developer-page .ifox-crm-content-section h3 {
+        color: #d9efff;
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: clamp(1.35rem, 2vw, 1.9rem);
+        font-weight: 600;
+        line-height: 1.25;
+    }
+
+    .ifox-crm-developer-page #call-to-action h3 {
+        color: #ff6b27;
+        font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .ifox-crm-developer-page p,
+    .ifox-crm-developer-page li {
+        color: #b7d5e6;
+        line-height: 1.8;
+    }
+
+    .ifox-crm-developer-page .ifox-crm-content-section .color,
+    .ifox-crm-developer-page .ifox-crm-content-section a:not(.cta-btn) {
+        color: #63ddff;
+    }
+
+    .ifox-crm-developer-page .ifox-crm-content-section .Imgborder {
+        border-color: rgba(99, 221, 255, .3);
+    }
+
+    .ifox-crm-developer-page #call-to-action {
+        margin: 0;
+        border-top: 1px solid rgba(99, 221, 255, .18);
+        border-bottom: 1px solid rgba(99, 221, 255, .18);
+        background: #061727;
+    }
+
+    .ifox-crm-developer-page #call-to-action::before {
+        background: #020b17;
+    }
+
+    .ifox-crm-developer-page #call-to-action .cta-btn {
+        border: 1px solid #ff6b27;
+        border-radius: 999px;
+        color: #020b17;
+        background: #ff6b27;
+        transition: .3s ease;
+    }
+
+    .ifox-crm-developer-page #call-to-action .cta-btn:hover,
+    .ifox-crm-developer-page #call-to-action .cta-btn:focus-visible {
+        color: #ffffff;
+        background: transparent;
+    }
+
+    body:has(.ifox-crm-developer-page) #footer {
+        color: #d9efff;
+        background: #061727;
+    }
+
+    body:has(.ifox-crm-developer-page) #footer .footer-newsletter {
+        color: #b7d5e6;
+        background: #020b17;
+    }
+
+    body:has(.ifox-crm-developer-page) #footer .footer-newsletter h4,
+    body:has(.ifox-crm-developer-page) #footer .footer-top h4 {
+        color: #ff6b27;
+    }
+
+    body:has(.ifox-crm-developer-page) #footer .footer-newsletter form {
+        background: #061727;
+        box-shadow: 0 2px 15px rgba(0, 0, 0, .24);
+    }
+
+    body:has(.ifox-crm-developer-page) #footer .footer-newsletter form input[type="email"] {
+        color: #d9efff;
+        background: transparent;
+    }
+
+    body:has(.ifox-crm-developer-page) #footer .footer-newsletter form input[type="email"]::placeholder {
+        color: #8daabd;
+    }
+
+    body:has(.ifox-crm-developer-page) #footer .footer-newsletter form input[type="submit"] {
+        background: #ff6b27;
+        color: #020b17;
+    }
+
+    body:has(.ifox-crm-developer-page) #footer .footer-newsletter form input[type="submit"]:hover {
+        background: #e85b1c !important;
+        box-shadow: 0 4px 12px rgba(255, 107, 39, .3) !important;
+    }
+
+    body:has(.ifox-crm-developer-page) #footer .footer-top {
+        color: #b7d5e6;
+        background: #061727;
+    }
+
+    body:has(.ifox-crm-developer-page) #footer .footer-top .footer-contact p,
+    body:has(.ifox-crm-developer-page) #footer .footer-links p {
+        color: #b7d5e6;
+    }
+
+    body:has(.ifox-crm-developer-page) #footer .footer-top .footer-links ul a,
+    body:has(.ifox-crm-developer-page) #footer .footer-contact a {
+        color: #d9efff;
+    }
+
+    body:has(.ifox-crm-developer-page) #footer .footer-top .footer-links ul a:hover,
+    body:has(.ifox-crm-developer-page) #footer .footer-contact a:hover {
+        color: #ff6b27;
+    }
+
+    body:has(.ifox-crm-developer-page) #footer .footer-top .social-links a {
+        color: #d9efff;
+    }
+
+    body:has(.ifox-crm-developer-page) #footer .footer-top .social-links a:hover {
+        background: #ff6b27;
+        color: #020b17;
+    }
+
+    body:has(.ifox-crm-developer-page) #footer .footer-bottom {
+        color: #b7d5e6;
+        background: #020b17;
+        border-top: 1px solid rgba(99, 221, 255, .18);
+    }
+
+    body:has(.ifox-crm-developer-page) #footer .copyright {
+        color: #b7d5e6;
+    }
+
+    body:has(.ifox-crm-developer-page) #footer .copyright span {
+        color: #ff6b27;
+    }
+
+    @@media (max-width: 767.98px) {
+        .ifox-crm-developer-page .ifox-crm-hero {
+            min-height: 360px;
+            padding: 72px 0;
+        }
+
+        .ifox-crm-developer-page .ifox-crm-content-section > .container > .row {
+            padding: 22px 16px;
+        }
+
+        .ifox-crm-developer-page .ifox-crm-content-section .Imgborder {
+            border-top: 1px solid rgba(99, 221, 255, .3);
+            border-left: 0;
+            margin-top: 24px;
+            padding-top: 24px;
+        }
+    }
+</style>
+<div class="ifox-crm-developer-page">
+<section class="ifox-crm-hero" width="100%" height="300px">
     <div class="container" data-aos="fade-up">
         <div class="row align-items-center">
             <div class="col-lg-8 mt-5">              
@@ -14,7 +205,7 @@
     </div>
 </section><!-- End Hero -->
 <!--Hire Developer Content-->
-<section>
+<section class="ifox-crm-content-section">
     <div class="container">
         <div class="row">
             <div class="col-lg-8" align="justify">
@@ -72,7 +263,6 @@
 <!--End Hire Developer Content-->
 <!--call to action-->
 <section id="call-to-action" class="call-to-action section dark-background">
-    <img src="~/assets/img/dynamics365/office2.webp" alt="">
     <div class="container">
         <div class="row aos-init aos-animate" data-aos="zoom-in" data-aos-delay="100">
             <div class="col-xl-9 text-center text-xl-start">
@@ -90,7 +280,7 @@
 </section>
 <!--END call to action-->
 <!--Hire Developer 2nd Content-->
-<section>
+<section class="ifox-crm-content-section">
     <div class="container">
         <div class="row">
             <div class="col-lg-4">
@@ -145,7 +335,6 @@
 <!--End Hire Developer 2nd Content-->
 <!--call to action-->
 <section id="call-to-action" class="call-to-action section dark-background">
-    <img src="~/assets/img/dynamics365/office2.webp" alt="">
     <div class="container">
         <div class="row aos-init aos-animate" data-aos="zoom-in" data-aos-delay="100">
             <div class="col-xl-9 text-center text-xl-start">
@@ -163,7 +352,7 @@
 </section>
 <!--END call to action-->
 <!--Hire Developer 3nd Content-->
-<section>
+<section class="ifox-crm-content-section">
     <div class="container">
         <div class="row">
             <div class="col-lg-8" align="justify">
@@ -299,3 +488,4 @@
 
 <!-- END Clients Section -->
 <!--Hire Developer-->
+</div>

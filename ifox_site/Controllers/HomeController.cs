@@ -22,6 +22,11 @@ namespace ifox_site.Controllers
         {
             return View();
         }
+
+        public IActionResult ProjectManagementSolutions()
+        {
+            return View("~/Views/ProductManagement/Index.cshtml");
+        }
        
         public IActionResult Privacy()
         {
