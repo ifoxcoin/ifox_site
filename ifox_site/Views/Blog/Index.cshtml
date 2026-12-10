@@ -18,11 +18,12 @@
 
     <div class="container">
         <div class="blog-content">
-            <h1>iFOX Knowledge Hub</h1>
+            <h1><span style="color: #ffffff !important;">i</span>FOX Knowledge Hub</h1>
             <p>
                 Empowering businesses with insights on CRM, AI, and digital transformation.
                 Stay ahead with strategies that turn ideas into measurable growth.
             </p>
+            <p class="mb-0"><a href="https://community.dynamics.com/" target="_blank" rel="noopener noreferrer" class="text-white">Join us on the Dynamics 365 Community</a></p>
         </div>
     </div>
 </section>
@@ -33,12 +34,13 @@
     <div class="container">
 
         <div class="row">
-            @foreach (var blog in Model)
+            @for (int blogIndex = 0; blogIndex < Model.Count; blogIndex++)
             {
+                var blog = Model[blogIndex];
                 <div class="col-lg-4 col-md-6 mb-5">
-                    <div class="mag-card">
+                    <a href="/blog/@blog.Slug" class="mag-card d-block text-decoration-none">
 
-                        <img src="@blog.Image" class="mag-img" />
+                        <img src="@blog.Image" class="mag-img" width="1536" height="1024" loading="@(blogIndex == 0 ? "eager" : "lazy")" fetchpriority="@(blogIndex == 0 ? "high" : "auto")" />
 
                         <div class="mag-body">
                             <span class="mag-date">@blog.Date</span>
@@ -47,12 +49,12 @@
 
                             <p>@blog.ShortDescription</p>
 
-                            <a href="/blog/@blog.Slug" class="mag-link">
+                            <span class="mag-link">
                                 Read Article →
-                            </a>
+                            </span>
                         </div>
 
-                    </div>
+                    </a>
                 </div>
             }
         </div>
