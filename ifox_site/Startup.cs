@@ -4,6 +4,7 @@ using ifox_site.Services;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.ResponseCompression;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -24,6 +25,12 @@ namespace ifox_site
         {
             services.AddControllersWithViews();
             services.AddSingleton<BlogService>();
+            services.AddResponseCompression(options =>
+            {
+                options.EnableForHttps = true;
+                options.Providers.Add<BrotliCompressionProvider>();
+                options.Providers.Add<GzipCompressionProvider>();
+            });
 
             // ⭐⭐⭐ ADD THIS — CORS (safe even if not needed)
             services.AddCors(options =>
@@ -91,7 +98,14 @@ namespace ifox_site
                 await next();
             });
 
-            app.UseStaticFiles();
+            app.UseResponseCompression();
+            app.UseStaticFiles(new StaticFileOptions
+            {
+                OnPrepareResponse = context =>
+                {
+                    context.Context.Response.Headers["Cache-Control"] = "public,max-age=604800";
+                }
+            });
 
             app.UseRouting();
 

@@ -1,6 +1,8 @@
 @{
     var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
     var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+    var isDynamicsCrmOverview = string.Equals(currentController, "DynamicsCRM", StringComparison.OrdinalIgnoreCase)
+        && string.Equals(currentAction, "Index", StringComparison.OrdinalIgnoreCase);
     var serviceControllers = new[]
     {
         "DynamicsCRM",
@@ -85,11 +87,6 @@
         <link href="~/assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
     }
     <link href="~/assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
-    <link href="~/assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-    @if (!isHomePage)
-    {
-        <link href="~/assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
-    }
     <link href="~/assets/vendor/remixicon/remixicon.css" rel="stylesheet">
     <!-- Template Main CSS File -->
     <link href="~/assets/css/main.css" rel="stylesheet" />
@@ -106,22 +103,41 @@
             }
         </style>
     }
-    <script type="text/javascript">
-        (function(c, l, a, r, i, t, y) {
-            c[a] = c[a] || function() {
-                (c[a].q = c[a].q || []).push(arguments)
+    <script>
+        (function (window, document, projectId) {
+            if (window.__ifoxClarityInitialized) return;
+            window.__ifoxClarityInitialized = true;
+            window.clarity = window.clarity || function () {
+                (window.clarity.q = window.clarity.q || []).push(arguments);
             };
-            t = l.createElement(r);
-            t.async = 1;
-            t.src = "https://www.clarity.ms/tag/" + i;
-            y = l.getElementsByTagName(r)[0];
-            y.parentNode.insertBefore(t, y);
-        })(window, document, "clarity", "script", "vh6fptllta");
+
+            function loadClarity() {
+                if (window.__ifoxClarityLoaded) return;
+                window.__ifoxClarityLoaded = true;
+
+                var script = document.createElement("script");
+                script.async = true;
+                script.src = "https://www.clarity.ms/tag/" + projectId;
+                document.head.appendChild(script);
+            }
+
+            function scheduleClarity() {
+                window.setTimeout(function () {
+                    if (window.requestIdleCallback) {
+                        window.requestIdleCallback(loadClarity, { timeout: 3000 });
+                    } else {
+                        loadClarity();
+                    }
+                }, 1500);
+            }
+
+            if (document.readyState === "complete") {
+                scheduleClarity();
+            } else {
+                window.addEventListener("load", scheduleClarity, { once: true });
+            }
+        })(window, document, "vh6fptllta");
     </script>
-    
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
-   
-    
 </head>
 
 <body class="@pageClass">
@@ -3671,17 +3687,17 @@
                         <div class="footer-logos mt-4">
                             <div class="row justify-content-start">
                                 <!-- Logo 1 -->
-                                <div class="col-6 col-sm-2 ms-logo mt-1 text-center"><img src="~/assets/img/msdynamics365.png" alt="Logo 5" class="img-fluid custom-logo-size"></div><!-- Logo 2 -->
-                                <div class="col-6 col-sm-2 ms-log text-center"><img src="~/assets/img/mslogo2.png" alt="Logo 6" class="img-fluid custom-logo-size"></div>
+                                <div class="col-6 col-sm-2 ms-logo mt-1 text-center"><img src="~/assets/img/msdynamics365.png" alt="Logo 5" class="img-fluid custom-logo-size" loading="lazy" decoding="async"></div><!-- Logo 2 -->
+                                <div class="col-6 col-sm-2 ms-log text-center"><img src="~/assets/img/mslogo2.png" alt="Logo 6" class="img-fluid custom-logo-size" loading="lazy" decoding="async"></div>
                             </div>
                         </div><!-- End of Logos Section --><!-- image logo Section Under Social Networks -->
                         <div class="footer-logos mt-4">
                             <div class="row justify-content-start">
                                 <!-- Logo 1 -->
-                                <div class="col-6 col-sm-2 ms-logo text-center"><img src="~/assets/img/MSCERTIFIED1.png" alt="Logo 1" class="img-fluid"></div><!-- Logo 2 -->
-                                <div class="col-6 col-sm-2 ms-logo text-center"><img src="~/assets/img/MSCERTIFIED2.png" alt="Logo 2" class="img-fluid"></div><!-- Logo 3 -->
-                                <div class="col-6 col-sm-2 ms-logo text-center"><img src="~/assets/img/MSCERTIFIED3.png" alt="Logo 3" class="img-fluid"></div><!-- Logo 4 -->
-                                <div class="col-6 col-sm-2 ms-logo text-center"><img src="~/assets/img/MSCERTIFIED4.png" alt="Logo 4" class="img-fluid"></div>
+                                <div class="col-6 col-sm-2 ms-logo text-center"><img src="~/assets/img/MSCERTIFIED1.png" alt="Logo 1" class="img-fluid" loading="lazy" decoding="async"></div><!-- Logo 2 -->
+                                <div class="col-6 col-sm-2 ms-logo text-center"><img src="~/assets/img/MSCERTIFIED2.png" alt="Logo 2" class="img-fluid" loading="lazy" decoding="async"></div><!-- Logo 3 -->
+                                <div class="col-6 col-sm-2 ms-logo text-center"><img src="~/assets/img/MSCERTIFIED3.png" alt="Logo 3" class="img-fluid" loading="lazy" decoding="async"></div><!-- Logo 4 -->
+                                <div class="col-6 col-sm-2 ms-logo text-center"><img src="~/assets/img/MSCERTIFIED4.png" alt="Logo 4" class="img-fluid" loading="lazy" decoding="async"></div>
                             </div>
                         </div><!-- End of image Logos Section -->
                     </div><!-- End of Social Networks Section -->
@@ -3694,15 +3710,18 @@
     </footer><!-- End Footer -->
     <div id="preloader"></div>
     <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a><!-- Vendor JS Files -->
-    <script src="~/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="~/assets/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
     @if (isContactPage)
     {
-        <script src="~/assets/vendor/php-email-form/validate.js"></script>
+        <script src="~/assets/vendor/php-email-form/validate.js" defer></script>
     }
-    <script src="~/assets/vendor/aos/aos.js"></script>
-    <script src="~/assets/vendor/swiper/swiper-bundle.min.js"></script>
-    <script src="~/assets/vendor/waypoints/noframework.waypoints.js"></script>
-    <script src="~/assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+    <script src="~/assets/vendor/aos/aos.js" defer></script>
+    <script src="~/assets/vendor/swiper/swiper-bundle.min.js" defer></script>
+    @if (!isDynamicsCrmOverview)
+    {
+        <script src="~/assets/vendor/waypoints/noframework.waypoints.js" defer></script>
+        <script src="~/assets/vendor/isotope-layout/isotope.pkgd.min.js" defer></script>
+    }
      @if (string.Equals(currentController, "Contact", StringComparison.OrdinalIgnoreCase))
      {
          <script src="https://www.google.com/recaptcha/api.js" async defer></script>
@@ -3719,7 +3738,7 @@
 
          gtag('config', 'G-1TV4XQY3R5');
     </script><!-- Template Main JS File -->
-     <script src="~/assets/js/main.js?v=20260626-mobile-menu-v5"></script>
+     <script src="~/assets/js/main.js?v=20260626-mobile-menu-v5" defer></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const navLinks = document.querySelectorAll('.nav-link');

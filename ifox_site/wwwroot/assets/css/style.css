@@ -1515,6 +1515,15 @@ section {
         transform: rotate(360deg);
     }
 }
+
+@media (max-width: 991.98px) {
+    body.ifox-dynamics-crm-overview-page #rotatingImage {
+        display: block;
+        max-width: 69.5%;
+        margin-inline: auto;
+    }
+}
+
 /* Add this CSS to enable hover scaling and shadow effect */
 .zoom-effect:hover {
     transform: scale(1.1);
