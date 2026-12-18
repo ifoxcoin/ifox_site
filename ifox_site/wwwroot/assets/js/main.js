@@ -1352,9 +1352,19 @@
         /* ─── NAV SMOOTH SCROLL ─── */
         document.querySelectorAll('a[href^="#"]').forEach(a => {
             a.addEventListener('click', e => {
+                const hash = a.getAttribute('href');
+                if (!hash || hash === '#') return;
+
+                const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+                if (!target) return;
+
                 e.preventDefault();
-                const target = document.querySelector(a.getAttribute('href'));
-                if (target) gsap.to(window, { duration: 1.2, scrollTo: target, ease: 'power3.inOut' });
+                const header = document.querySelector('#header');
+                const offset = header ? header.getBoundingClientRect().height : 0;
+                window.scrollTo({
+                    top: target.getBoundingClientRect().top + window.pageYOffset - offset,
+                    behavior: 'smooth'
+                });
             });
         });
 
